@@ -1,0 +1,349 @@
+/* Guilherme Cordova — Landing page */
+(function () {
+  'use strict';
+
+  /* =========================================================
+     CONFIGURAÇÃO
+     Coloque aqui o número do WhatsApp com DDI + DDD, só dígitos.
+     Ex.: '5511999998888'
+     ========================================================= */
+  var WHATSAPP = '556596780369';
+
+  function linkWhats(msg) {
+    var base = WHATSAPP ? 'https://wa.me/' + WHATSAPP : 'https://wa.me/';
+    return base + '?text=' + encodeURIComponent(msg);
+  }
+
+  function prepararLinkWhats(a) {
+    a.href = linkWhats(a.getAttribute('data-wa'));
+    a.target = '_blank';
+    a.rel = 'noopener';
+  }
+
+  /* ---------- Dados ---------- */
+  /* Condições de pagamento, mostradas em todas as modalidades */
+  var CONDICOES = ['5% de desconto no Pix', '15% de desconto em dupla', 'Em até 6x no cartão sem juros'];
+
+  var MODALIDADES = [
+    {
+      label: 'Consultoria online',
+      desc: 'Treino individual para a sua rotina, com ajustes e suporte pelo WhatsApp, de onde você estiver. Cada protocolo de treino dura 2 meses, com o treino atualizado entre 4 e 10 semanas pelo app MFit Personal.',
+      planos: [
+        { nome: '1 protocolo', periodo: '2 meses de treino', preco: '300', sub: 'Pagamento único' },
+        { nome: '3 protocolos', periodo: '6 meses de treino', preco: '700', economia: '200' },
+        { nome: '10 protocolos', periodo: '20 meses de treino', preco: '1.900', economia: '1.100', melhor: true }
+      ]
+    },
+    {
+      label: 'Presencial 5x/semana',
+      desc: 'Acompanhamento presencial com foco total em você, 5 vezes por semana. Aula individual ou em dupla, com foco em técnica, postura e execução, planejamento completo e avaliação física inclusa. Você tem direito a 1 aula experimental.',
+      planos: [
+        { nome: 'Mensal', periodo: '1 mês', preco: '850', sub: 'Pagamento mensal' },
+        { nome: 'Trimestral', periodo: '3 meses', preco: '2.400', economia: '150' },
+        { nome: 'Anual', periodo: '12 meses', preco: '8.400', economia: '1.800', melhor: true },
+        { nome: 'Semestral', periodo: '6 meses', preco: '4.500', economia: '600' }
+      ]
+    },
+    {
+      label: 'Presencial 3x/semana',
+      desc: 'Acompanhamento presencial com foco total em você, 3 vezes por semana. Aula individual ou em dupla, com foco em técnica, postura e execução, planejamento completo e avaliação física inclusa. Você tem direito a 1 aula experimental.',
+      planos: [
+        { nome: 'Mensal', periodo: '1 mês', preco: '600', sub: 'Pagamento mensal' },
+        { nome: 'Trimestral', periodo: '3 meses', preco: '1.650', economia: '150' },
+        { nome: 'Anual', periodo: '12 meses', preco: '5.400', economia: '1.800', melhor: true },
+        { nome: 'Semestral', periodo: '6 meses', preco: '3.000', economia: '600' }
+      ]
+    }
+  ];
+
+  var ANGULOS = [
+    { alt: 'de frente', antes: 'assets/img/frente-antes.jpg', depois: 'assets/img/frente-depois.jpg' },
+    { alt: 'de perfil', antes: 'assets/img/perfil-antes.jpg', depois: 'assets/img/perfil-depois.jpg' },
+    { alt: 'de costas', antes: 'assets/img/costas-antes.jpg', depois: 'assets/img/costas-depois.jpg' }
+  ];
+
+  /* Para incluir um parceiro, copie uma linha e troque os dados.
+     A logo vai em assets/img/. "cupom" e "beneficio" são opcionais. */
+  var PARCEIROS = [
+    {
+      nome: 'Atacadão do Shape',
+      logo: 'assets/img/parceiro-atacadao-do-shape.jpg',
+      beneficio: '10% de desconto',
+      cupom: 'TEAMCORDOVA10',
+      link: 'https://www.instagram.com/atacadaodoshape',
+      linkTexto: 'Ver no Instagram'
+    },
+    {
+      nome: 'Academia Lotus',
+      logo: 'assets/img/parceiro-academia-lotus.jpg',
+      logoFundo: '#000', /* logo com fundo escuro: o quadro acompanha */
+      beneficio: 'Desconto exclusivo para alunos',
+      oferta: { valor: '18% OFF', texto: 'em qualquer plano' },
+      link: 'https://www.instagram.com/lotusfitnesscac/',
+      linkTexto: 'Ver no Instagram'
+    }
+  ];
+
+  var FAQS = [
+    { q: 'O acompanhamento é online ou presencial?', a: 'Você pode escolher entre acompanhamento online ou presencial, de acordo com sua rotina e seus objetivos. Em ambas as modalidades o planejamento é individualizado!' },
+    { q: 'Preciso ter academia?', a: 'Não necessariamente! Os treinos podem ser adaptados à estrutura que você tem disponível, seja em academia, condomínio ou em casa. O planejamento será elaborado considerando a sua realidade.' },
+    { q: 'Nunca treinei. Consigo acompanhar?', a: 'Com certeza! Você não precisa ter experiência para começar. O treinamento será desenvolvido respeitando seu nível de condicionamento físico, suas limitações e sua evolução. Vamos construir sua evolução passo a passo juntos!' },
+    { q: 'Como funciona o suporte?', a: 'Durante todo o acompanhamento, você terá contato direto comigo para tirar dúvidas, receber orientações e compartilhar suas dificuldades e evoluções. Estarei disponível para acompanhar seu progresso, orientar a execução dos exercícios e realizar ajustes no planejamento sempre que necessário. Meu objetivo é que você não se sinta sozinho durante o processo e tenha suporte profissional em cada etapa da sua rotina de treino!' },
+    { q: 'Posso cancelar?', a: 'Sim! Você pode solicitar o cancelamento do acompanhamento a qualquer momento. Porém, conforme estabelecido no contrato de prestação de serviços, não haverá reembolso dos valores pagos em caso de cancelamento antecipado, mas você pode optar por passar o plano contratado para um terceiro. As condições de encerramento e demais obrigações seguem as cláusulas acordadas no momento da contratação.' }
+  ];
+
+  function el(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt != null) e.textContent = txt;
+    return e;
+  }
+
+  /* ---------- Links de WhatsApp ---------- */
+  document.querySelectorAll('[data-wa]').forEach(prepararLinkWhats);
+
+  /* ---------- Parceiros ---------- */
+  var parceirosEl = document.getElementById('parceiros-lista');
+  PARCEIROS.forEach(function (p) {
+    var card = el('article', 'parceiro card');
+
+    var logoBox = el('div', 'parceiro-logo');
+    if (p.logo) {
+      var img = el('img');
+      img.src = p.logo;
+      img.alt = 'Logo ' + p.nome;
+      img.loading = 'lazy';
+      logoBox.appendChild(img);
+      if (p.logoFundo) {
+        logoBox.style.background = p.logoFundo;
+        logoBox.classList.add('logo-cheia');
+      }
+    } else {
+      logoBox.classList.add('sem-logo');
+      logoBox.appendChild(el('span', null, p.nome));
+      logoBox.setAttribute('aria-hidden', 'true');
+    }
+    card.appendChild(logoBox);
+
+    card.appendChild(el('h3', null, p.nome));
+    if (p.beneficio) card.appendChild(el('p', 'parceiro-beneficio', p.beneficio));
+
+    if (p.cupom) {
+      var cupom = el('button', 'parceiro-cupom');
+      cupom.type = 'button';
+      cupom.appendChild(el('span', 'parceiro-cupom-rotulo', 'Cupom'));
+      cupom.appendChild(el('strong', null, p.cupom));
+      var acao = el('span', 'parceiro-cupom-acao', 'Copiar');
+      cupom.appendChild(acao);
+      cupom.setAttribute('aria-label', 'Copiar cupom ' + p.cupom);
+      cupom.addEventListener('click', function () {
+        var ok = function () {
+          acao.textContent = 'Copiado!';
+          cupom.classList.add('copiado');
+          setTimeout(function () {
+            acao.textContent = 'Copiar';
+            cupom.classList.remove('copiado');
+          }, 2000);
+        };
+        if (navigator.clipboard) navigator.clipboard.writeText(p.cupom).then(ok, function () {});
+      });
+      card.appendChild(cupom);
+    }
+
+    if (p.oferta) {
+      var oferta = el('div', 'parceiro-cupom parceiro-oferta');
+      oferta.appendChild(el('strong', null, p.oferta.valor));
+      oferta.appendChild(el('span', 'parceiro-oferta-texto', p.oferta.texto));
+      card.appendChild(oferta);
+    }
+
+    if (p.link) {
+      var a = el('a', 'btn-borda parceiro-link', p.linkTexto || 'Conhecer');
+      a.href = p.link;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      card.appendChild(a);
+    }
+
+    parceirosEl.appendChild(card);
+  });
+
+  /* ---------- Nav compacta ao rolar ---------- */
+  var nav = document.getElementById('nav');
+  var ultimoY = window.scrollY || 0;
+  var compacta = false;
+  window.addEventListener('scroll', function () {
+    var y = window.scrollY || 0;
+    var deveCompactar = y > 40 && (y > ultimoY || compacta);
+    if (deveCompactar !== compacta) {
+      compacta = deveCompactar;
+      nav.classList.toggle('compacta', compacta);
+    }
+    ultimoY = y;
+  }, { passive: true });
+
+  /* ---------- Planos ---------- */
+  var abasEl = document.getElementById('abas');
+  var descEl = document.getElementById('aba-desc');
+  var planosEl = document.getElementById('planos');
+  var condicoesEl = document.getElementById('condicoes');
+  CONDICOES.forEach(function (c) {
+    condicoesEl.appendChild(el('li', null, c));
+  });
+  condicoesEl.hidden = false;
+  var abaAtual = 0;
+  var botoesAba = [];
+
+  function renderPlanos() {
+    var mod = MODALIDADES[abaAtual];
+    descEl.textContent = mod.desc;
+    planosEl.style.setProperty('--n', mod.planos.length);
+    planosEl.classList.toggle('quatro', mod.planos.length > 3);
+    planosEl.setAttribute('aria-labelledby', 'aba-' + abaAtual);
+    planosEl.innerHTML = '';
+
+    mod.planos.forEach(function (p) {
+      var card = el('article', 'plano card' + (p.melhor ? ' melhor destaque' : ''));
+      if (p.melhor) card.appendChild(el('span', 'plano-selo', 'Melhor custo-benefício'));
+      card.appendChild(el('h3', null, p.nome));
+      card.appendChild(el('p', 'plano-periodo', p.periodo));
+      card.appendChild(el('div', 'plano-div'));
+
+      var preco = el('p', 'plano-preco');
+      preco.appendChild(el('span', null, 'R$ '));
+      preco.appendChild(el('strong', null, p.preco));
+      card.appendChild(preco);
+
+      card.appendChild(el('p', 'plano-sub', p.sub || ''));
+      var eco = el('span', 'plano-economia' + (p.economia ? '' : ' oculta'), 'Economia de R$ ' + (p.economia || '0'));
+      if (!p.economia) eco.setAttribute('aria-hidden', 'true');
+      card.appendChild(eco);
+
+      var btn = el('a', 'cta', 'Quero este plano');
+      btn.setAttribute('data-wa', 'Olá, Guilherme! Quero o plano ' + p.nome + ' (' + p.periodo + ') de ' + mod.label + ' — R$ ' + p.preco + '.');
+      btn.setAttribute('aria-label', 'Quero o plano ' + p.nome + ', ' + mod.label);
+      prepararLinkWhats(btn);
+      card.appendChild(btn);
+
+      planosEl.appendChild(card);
+    });
+  }
+
+  function selecionarAba(i, focar) {
+    abaAtual = i;
+    botoesAba.forEach(function (b, j) {
+      var on = j === i;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    if (focar) botoesAba[i].focus();
+    renderPlanos();
+  }
+
+  MODALIDADES.forEach(function (m, i) {
+    var b = el('button', 'aba', m.label);
+    b.type = 'button';
+    b.id = 'aba-' + i;
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-controls', 'planos');
+    b.addEventListener('click', function () { selecionarAba(i); });
+    b.addEventListener('keydown', function (e) {
+      var n = MODALIDADES.length;
+      if (e.key === 'ArrowRight') { e.preventDefault(); selecionarAba((i + 1) % n, true); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); selecionarAba((i - 1 + n) % n, true); }
+    });
+    botoesAba.push(b);
+    abasEl.appendChild(b);
+  });
+  selecionarAba(0);
+
+  /* ---------- Antes e depois ---------- */
+  var comparador = document.getElementById('comparador');
+  var slider = document.getElementById('slider');
+  var imgAntes = document.getElementById('img-antes');
+  var imgDepois = document.getElementById('img-depois');
+  var botoesAngulo = document.querySelectorAll('#angulos .pill');
+
+  function moverSlider() { comparador.style.setProperty('--pos', slider.value + '%'); }
+  slider.addEventListener('input', moverSlider);
+
+  botoesAngulo.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var a = ANGULOS[Number(b.getAttribute('data-i'))];
+      botoesAngulo.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      imgAntes.src = a.antes;
+      imgAntes.alt = 'Antes: aluna ' + a.alt;
+      imgDepois.src = a.depois;
+      imgDepois.alt = 'Depois: aluna ' + a.alt;
+      slider.value = 50;
+      moverSlider();
+    });
+  });
+
+  /* ---------- FAQ (uma aberta por vez) ---------- */
+  var faqEl = document.getElementById('faq');
+  var itensFaq = [];
+
+  function abrirFaq(idx) {
+    itensFaq.forEach(function (it, i) {
+      var aberto = i === idx;
+      it.btn.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+      it.sinal.textContent = aberto ? '−' : '+';
+      it.resp.hidden = !aberto;
+    });
+  }
+
+  FAQS.forEach(function (f, i) {
+    var item = el('div', 'faq-item card');
+    var btn = el('button', 'faq-q');
+    btn.type = 'button';
+    btn.id = 'faq-q-' + i;
+    btn.setAttribute('aria-controls', 'faq-a-' + i);
+    btn.appendChild(document.createTextNode(f.q));
+    var sinal = el('span', 'faq-sinal');
+    sinal.setAttribute('aria-hidden', 'true');
+    btn.appendChild(sinal);
+    var resp = el('p', 'faq-a', f.a);
+    resp.id = 'faq-a-' + i;
+    resp.setAttribute('role', 'region');
+    resp.setAttribute('aria-labelledby', btn.id);
+    btn.addEventListener('click', function () {
+      abrirFaq(btn.getAttribute('aria-expanded') === 'true' ? -1 : i);
+    });
+    item.appendChild(btn);
+    item.appendChild(resp);
+    faqEl.appendChild(item);
+    itensFaq.push({ btn: btn, sinal: sinal, resp: resp });
+  });
+  abrirFaq(0);
+
+  /* ---------- Revelar ao rolar + barra fixa no mobile ---------- */
+  var reduzir = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var raiz = document.documentElement;
+
+  if (!('IntersectionObserver' in window) || reduzir) {
+    raiz.classList.remove('js');
+    document.getElementById('cta-fixo').classList.remove('escondido');
+    return;
+  }
+
+  var io = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('visivel');
+        io.unobserve(e.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('.revela').forEach(function (n) { io.observe(n); });
+
+  var barra = document.getElementById('cta-fixo');
+  var visiveis = new Set();
+  var io2 = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) {
+      if (e.isIntersecting) visiveis.add(e.target); else visiveis.delete(e.target);
+    });
+    barra.classList.toggle('escondido', visiveis.size > 0);
+  });
+  document.querySelectorAll('[data-hide-bar]').forEach(function (n) { io2.observe(n); });
+})();
