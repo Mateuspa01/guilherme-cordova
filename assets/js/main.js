@@ -39,27 +39,42 @@
       desc: 'Acompanhamento presencial com foco total em você, 5 vezes por semana. Aula individual ou em dupla, com foco em técnica, postura e execução, planejamento completo e avaliação física inclusa. Você tem direito a 1 aula experimental.',
       planos: [
         { nome: 'Mensal', periodo: '1 mês', preco: '850', sub: 'Pagamento mensal' },
-        { nome: 'Trimestral', periodo: '3 meses', preco: '2.400', economia: '150' },
-        { nome: 'Anual', periodo: '12 meses', preco: '8.400', economia: '1.800', melhor: true },
-        { nome: 'Semestral', periodo: '6 meses', preco: '4.500', economia: '600' }
+        { nome: 'Trimestral', periodo: '3 meses', parcelas: 3, preco: '800', total: '2.400', economia: '150' },
+        { nome: 'Anual', periodo: '12 meses', parcelas: 12, preco: '700', total: '8.400', economia: '1.800', melhor: true },
+        { nome: 'Semestral', periodo: '6 meses', parcelas: 6, preco: '750', total: '4.500', economia: '600' }
       ]
     },
     {
       label: 'Presencial 3x/semana',
       desc: 'Acompanhamento presencial com foco total em você, 3 vezes por semana. Aula individual ou em dupla, com foco em técnica, postura e execução, planejamento completo e avaliação física inclusa. Você tem direito a 1 aula experimental.',
       planos: [
-        { nome: 'Mensal', periodo: '1 mês', preco: '600', sub: 'Pagamento mensal' },
-        { nome: 'Trimestral', periodo: '3 meses', preco: '1.650', economia: '150' },
-        { nome: 'Anual', periodo: '12 meses', preco: '5.400', economia: '1.800', melhor: true },
-        { nome: 'Semestral', periodo: '6 meses', preco: '3.000', economia: '600' }
+        { nome: 'Mensal', periodo: '1 mês', preco: '650', sub: 'Pagamento mensal' },
+        { nome: 'Trimestral', periodo: '3 meses', parcelas: 3, preco: '600', total: '1.800', economia: '150' },
+        { nome: 'Anual', periodo: '12 meses', parcelas: 12, preco: '500', total: '6.000', economia: '1.800', melhor: true },
+        { nome: 'Semestral', periodo: '6 meses', parcelas: 6, preco: '550', total: '3.300', economia: '600' }
       ]
     }
   ];
 
-  var ANGULOS = [
-    { alt: 'de frente', antes: 'assets/img/frente-antes.jpg', depois: 'assets/img/frente-depois.jpg' },
-    { alt: 'de perfil', antes: 'assets/img/perfil-antes.jpg', depois: 'assets/img/perfil-depois.jpg' },
-    { alt: 'de costas', antes: 'assets/img/costas-antes.jpg', depois: 'assets/img/costas-depois.jpg' }
+  /* Antes e depois: cada aluna tem as fotos de frente, perfil e costas,
+     nessa ordem (a mesma dos botões de ângulo). */
+  var ALUNAS = [
+    {
+      objetivo: 'Emagrecimento',
+      angulos: [
+        { alt: 'de frente', antes: 'assets/img/frente-antes.jpg', depois: 'assets/img/frente-depois.jpg' },
+        { alt: 'de perfil', antes: 'assets/img/perfil-antes.jpg', depois: 'assets/img/perfil-depois.jpg' },
+        { alt: 'de costas', antes: 'assets/img/costas-antes.jpg', depois: 'assets/img/costas-depois.jpg' }
+      ]
+    },
+    {
+      objetivo: 'Emagrecimento',
+      angulos: [
+        { alt: 'de frente', antes: 'assets/img/aluna2-frente-antes.jpg', depois: 'assets/img/aluna2-frente-depois.jpg' },
+        { alt: 'de perfil', antes: 'assets/img/aluna2-perfil-antes.jpg', depois: 'assets/img/aluna2-perfil-depois.jpg' },
+        { alt: 'de costas', antes: 'assets/img/aluna2-costas-antes.jpg', depois: 'assets/img/aluna2-costas-depois.jpg' }
+      ]
+    }
   ];
 
   /* Para incluir um parceiro, copie uma linha e troque os dados.
@@ -80,6 +95,15 @@
       beneficio: 'Desconto exclusivo para alunos',
       oferta: { valor: '18% OFF', texto: 'em qualquer plano' },
       link: 'https://www.instagram.com/lotusfitnesscac/',
+      linkTexto: 'Ver no Instagram'
+    },
+    {
+      nome: 'Arena Academia',
+      logo: 'assets/img/parceiro-arena-academia.jpg',
+      logoFundo: '#000', /* logo com fundo escuro: o quadro acompanha */
+      beneficio: 'Desconto exclusivo para alunos',
+      oferta: { valor: '15% OFF', texto: 'em qualquer plano' },
+      link: 'https://www.instagram.com/arena_academia_ct01/',
       linkTexto: 'Ver no Instagram'
     }
   ];
@@ -210,17 +234,17 @@
       card.appendChild(el('div', 'plano-div'));
 
       var preco = el('p', 'plano-preco');
-      preco.appendChild(el('span', null, 'R$ '));
+      preco.appendChild(el('span', null, (p.parcelas ? p.parcelas + 'x ' : '') + 'R$ '));
       preco.appendChild(el('strong', null, p.preco));
       card.appendChild(preco);
 
-      card.appendChild(el('p', 'plano-sub', p.sub || ''));
+      card.appendChild(el('p', 'plano-sub', p.total ? 'Total de R$ ' + p.total : (p.sub || '')));
       var eco = el('span', 'plano-economia' + (p.economia ? '' : ' oculta'), 'Economia de R$ ' + (p.economia || '0'));
       if (!p.economia) eco.setAttribute('aria-hidden', 'true');
       card.appendChild(eco);
 
       var btn = el('a', 'cta', 'Quero este plano');
-      btn.setAttribute('data-wa', 'Olá, Guilherme! Quero o plano ' + p.nome + ' (' + p.periodo + ') de ' + mod.label + ' — R$ ' + p.preco + '.');
+      btn.setAttribute('data-wa', 'Olá, Guilherme! Quero o plano ' + p.nome + ' (' + p.periodo + ') de ' + mod.label + ' — ' + (p.parcelas ? p.parcelas + 'x de R$ ' + p.preco + ' (total R$ ' + p.total + ')' : 'R$ ' + p.preco) + '.');
       btn.setAttribute('aria-label', 'Quero o plano ' + p.nome + ', ' + mod.label);
       prepararLinkWhats(btn);
       card.appendChild(btn);
@@ -267,16 +291,41 @@
   function moverSlider() { comparador.style.setProperty('--pos', slider.value + '%'); }
   slider.addEventListener('input', moverSlider);
 
-  botoesAngulo.forEach(function (b) {
+  var botoesAluna = document.querySelectorAll('#alunas .pill');
+  var chipAluna = document.getElementById('aluna-chip');
+  var alunaAtual = 0;
+  var anguloAtual = 0;
+
+  function marcar(botoes, i) {
+    botoes.forEach(function (x, j) { x.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+  }
+
+  function mostrarFoto() {
+    var a = ALUNAS[alunaAtual].angulos[anguloAtual];
+    imgAntes.src = a.antes;
+    imgAntes.alt = 'Antes: aluna ' + a.alt;
+    imgDepois.src = a.depois;
+    imgDepois.alt = 'Depois: aluna ' + a.alt;
+    slider.value = 50;
+    moverSlider();
+  }
+
+  botoesAluna.forEach(function (b, i) {
     b.addEventListener('click', function () {
-      var a = ANGULOS[Number(b.getAttribute('data-i'))];
-      botoesAngulo.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      imgAntes.src = a.antes;
-      imgAntes.alt = 'Antes: aluna ' + a.alt;
-      imgDepois.src = a.depois;
-      imgDepois.alt = 'Depois: aluna ' + a.alt;
-      slider.value = 50;
-      moverSlider();
+      alunaAtual = i;
+      anguloAtual = 0;
+      marcar(botoesAluna, i);
+      marcar(botoesAngulo, 0);
+      chipAluna.textContent = ALUNAS[i].objetivo;
+      mostrarFoto();
+    });
+  });
+
+  botoesAngulo.forEach(function (b, i) {
+    b.addEventListener('click', function () {
+      anguloAtual = i;
+      marcar(botoesAngulo, i);
+      mostrarFoto();
     });
   });
 

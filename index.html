@@ -151,7 +151,11 @@
         <div class="comparador-alca" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#04101F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></div>
         <input type="range" min="0" max="100" value="50" class="slider" id="slider" aria-label="Comparar antes e depois">
       </div>
-      <span class="chip">Emagrecimento</span>
+      <div role="group" aria-label="Aluna" class="angulos" id="alunas">
+        <button type="button" class="pill" aria-pressed="true" data-i="0">Aluna 1</button>
+        <button type="button" class="pill" aria-pressed="false" data-i="1">Aluna 2</button>
+      </div>
+      <span class="chip" id="aluna-chip">Emagrecimento</span>
       <div role="group" aria-label="Ângulo da foto" class="angulos" id="angulos">
         <button type="button" class="pill" aria-pressed="true" data-i="0">Frente</button>
         <button type="button" class="pill" aria-pressed="false" data-i="1">Perfil</button>
