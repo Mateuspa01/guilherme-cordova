@@ -6,11 +6,23 @@
 <title>Guilherme Cordova | Personal Trainer — Consultoria online e presencial</title>
 <meta name="description" content="Treino montado para a sua rotina e acompanhamento de perto com o personal trainer Guilherme Cordova. Consultoria online ou presencial. Alcance seu objetivo sem malabarismo.">
 <meta name="theme-color" content="#050913">
+<link rel="canonical" href="https://guilherme-cordova.vercel.app/">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://guilherme-cordova.vercel.app/">
+<meta property="og:site_name" content="Guilherme Cordova">
 <meta property="og:title" content="Guilherme Cordova | Personal Trainer">
 <meta property="og:description" content="Alcance seu objetivo sem malabarismo. Treino personalizado e acompanhamento no mesmo lugar.">
-<meta property="og:image" content="assets/img/guilherme-hero.jpg">
+<meta property="og:image" content="https://guilherme-cordova.vercel.app/assets/img/og-banner.jpg">
+<meta property="og:image:secure_url" content="https://guilherme-cordova.vercel.app/assets/img/og-banner.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guilherme Cordova, personal trainer: alcance seu objetivo sem malabarismo. Consultoria online e presencial.">
 <meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Guilherme Cordova | Personal Trainer">
+<meta name="twitter:description" content="Alcance seu objetivo sem malabarismo. Treino personalizado e acompanhamento no mesmo lugar.">
+<meta name="twitter:image" content="https://guilherme-cordova.vercel.app/assets/img/og-banner.jpg">
 <link rel="icon" href="assets/img/logo.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +37,7 @@
 
 <!-- Nav suspensa -->
 <nav class="nav" id="nav" aria-label="Principal">
-  <a href="#topo" class="marca"><img class="marca-img" src="assets/img/logo.webp" alt="Guilherme Cordova, Personal Trainer" width="900" height="380"></a>
+  <a href="#topo" class="marca" id="marca" aria-label="Guilherme Cordova, voltar ao topo"><img class="marca-img" src="assets/img/logo.webp" alt="" width="900" height="380"></a>
   <div class="nav-links">
     <a href="#metodo">Método</a>
     <a href="#resultados">Resultados</a>
@@ -246,10 +258,54 @@
   </section>
 </main>
 
-<footer class="rodape">
+<footer class="rodape glow" style="--gx:15%;--gy:0%">
+  <div class="rodape-linha" aria-hidden="true"></div>
   <div class="rodape-in">
-    <img src="assets/img/logo.webp" alt="Guilherme Cordova, Personal Trainer" width="900" height="380" loading="lazy">
-    <a href="https://www.instagram.com/guilherme.cordova_/" target="_blank" rel="noopener">@guilherme.cordova_</a>
+    <div class="rodape-marca">
+      <a href="#topo" class="rodape-logo" aria-label="Guilherme Cordova, voltar ao topo"><img src="assets/img/logo.webp" alt="" width="900" height="380" loading="lazy"></a>
+      <p>Treino montado para a sua rotina e acompanhamento de perto. Seu objetivo, <span class="azul">sem malabarismo.</span></p>
+      <div class="rodape-sociais">
+        <a href="https://www.instagram.com/guilherme.cordova_/" target="_blank" rel="noopener" class="social" aria-label="Instagram @guilherme.cordova_">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>
+        </a>
+        <a href="#" data-wa="Olá, Guilherme! Vim pelo site e quero saber mais sobre o acompanhamento." class="social" aria-label="WhatsApp">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <nav class="rodape-col" aria-label="Rodapé">
+      <h3>Navegue</h3>
+      <a href="#metodo">Método</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#oferta">Planos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#parceiros">Parceiros</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+
+    <div class="rodape-col">
+      <h3>Modalidades</h3>
+      <a href="#oferta">Consultoria online</a>
+      <a href="#oferta">Presencial 5x/semana</a>
+      <a href="#oferta">Presencial 3x/semana</a>
+      <a href="#" data-wa="Olá, Guilherme! Quero agendar uma avaliação física (R$ 180).">Avaliação física</a>
+    </div>
+
+    <div class="rodape-col rodape-contato">
+      <h3>Fale comigo</h3>
+      <p class="muted">Tire suas dúvidas e monte o seu plano direto pelo WhatsApp.</p>
+      <a href="#" class="cta" data-wa="Olá, Guilherme! Vim pelo site e quero montar o meu plano.">Chamar no WhatsApp</a>
+      <a href="https://www.instagram.com/guilherme.cordova_/" target="_blank" rel="noopener" class="rodape-insta">@guilherme.cordova_</a>
+    </div>
+  </div>
+
+  <div class="rodape-base">
+    <p>© <span id="ano">2026</span> Guilherme Cordova · Personal Trainer. Todos os direitos reservados.</p>
+    <a href="#topo" class="rodape-topo" aria-label="Voltar ao topo">
+      Voltar ao topo
+      <span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>
+    </a>
   </div>
 </footer>
 
@@ -257,6 +313,7 @@
   <a href="#oferta" class="cta">Garantir minha vaga</a>
 </div>
 
+<script src="assets/js/lenis.min.js" defer></script>
 <script src="assets/js/main.js" defer></script>
 </body>
 </html>

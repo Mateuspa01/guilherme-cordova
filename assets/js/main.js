@@ -126,6 +126,10 @@
   /* ---------- Links de WhatsApp ---------- */
   document.querySelectorAll('[data-wa]').forEach(prepararLinkWhats);
 
+  /* ---------- Ano do rodapé ---------- */
+  var anoEl = document.getElementById('ano');
+  if (anoEl) anoEl.textContent = new Date().getFullYear();
+
   /* ---------- Parceiros ---------- */
   var parceirosEl = document.getElementById('parceiros-lista');
   PARCEIROS.forEach(function (p) {
@@ -192,6 +196,59 @@
     parceirosEl.appendChild(card);
   });
 
+  /* ---------- Scroll suave com inércia (Lenis) ---------- */
+  var semMovimento = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var OFFSET_NAV = -96; /* mesma folga do scroll-padding-top no CSS */
+  var lenis = null;
+
+  if (window.Lenis && !semMovimento) {
+    lenis = new window.Lenis({
+      lerp: 0.09,            /* quanto menor, mais longo o deslize */
+      wheelMultiplier: 1,
+      smoothWheel: true,
+      syncTouch: false       /* no celular mantém a rolagem nativa, que já tem inércia */
+    });
+    function quadro(t) { lenis.raf(t); requestAnimationFrame(quadro); }
+    requestAnimationFrame(quadro);
+  }
+
+  function rolarPara(alvo) {
+    if (lenis) {
+      lenis.scrollTo(alvo, { offset: alvo === 0 ? 0 : OFFSET_NAV, duration: 1.2 });
+    } else if (alvo === 0) {
+      window.scrollTo({ top: 0, behavior: semMovimento ? 'auto' : 'smooth' });
+    } else {
+      alvo.scrollIntoView({ behavior: semMovimento ? 'auto' : 'smooth' });
+    }
+  }
+
+  /* Links internos (#secao) deslizam com o mesmo movimento */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || a.classList.contains('pular')) return;
+    var id = a.getAttribute('href').slice(1);
+    if (!id) return;
+    var alvo = document.getElementById(id);
+    if (!alvo) return;
+    e.preventDefault();
+    rolarPara(id === 'topo' ? 0 : alvo);
+    if (history.replaceState) history.replaceState(null, '', id === 'topo' ? location.pathname + location.search : '#' + id);
+  });
+
+  /* ---------- Barra de rolagem que aparece só em uso ---------- */
+  var raizDoc = document.documentElement;
+  var timerBarra;
+  function mostrarBarra() {
+    raizDoc.classList.add('barra-ativa');
+    clearTimeout(timerBarra);
+    timerBarra = setTimeout(function () { raizDoc.classList.remove('barra-ativa'); }, 1100);
+  }
+  window.addEventListener('scroll', mostrarBarra, { passive: true });
+  /* aproximar o mouse da borda direita também revela a barra */
+  window.addEventListener('mousemove', function (e) {
+    if (e.clientX >= raizDoc.clientWidth - 14) mostrarBarra();
+  }, { passive: true });
+
   /* ---------- Nav compacta ao rolar ---------- */
   var nav = document.getElementById('nav');
   var ultimoY = window.scrollY || 0;
@@ -217,17 +274,28 @@
   condicoesEl.hidden = false;
   var abaAtual = 0;
   var botoesAba = [];
+  var primeiraVez = true;
+
+  /* reinicia uma animação CSS ligada a uma classe */
+  function reanimar(n, cls) {
+    n.classList.remove(cls);
+    void n.offsetWidth;
+    n.classList.add(cls);
+  }
 
   function renderPlanos() {
     var mod = MODALIDADES[abaAtual];
     descEl.textContent = mod.desc;
+    if (!primeiraVez) { reanimar(descEl, 'trocou'); reanimar(planosEl, 'trocou'); }
+    primeiraVez = false;
     planosEl.style.setProperty('--n', mod.planos.length);
     planosEl.classList.toggle('quatro', mod.planos.length > 3);
     planosEl.setAttribute('aria-labelledby', 'aba-' + abaAtual);
     planosEl.innerHTML = '';
 
-    mod.planos.forEach(function (p) {
+    mod.planos.forEach(function (p, i) {
       var card = el('article', 'plano card' + (p.melhor ? ' melhor destaque' : ''));
+      card.style.setProperty('--i', i);
       if (p.melhor) card.appendChild(el('span', 'plano-selo', 'Melhor custo-benefício'));
       card.appendChild(el('h3', null, p.nome));
       card.appendChild(el('p', 'plano-periodo', p.periodo));
@@ -300,14 +368,30 @@
     botoes.forEach(function (x, j) { x.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
   }
 
+  /* carrega a foto antes de exibir, para a troca ser um fade e não um "pisca" */
+  function carregar(src) {
+    var im = new Image();
+    im.src = src;
+    if (im.decode) return im.decode().catch(function () {});
+    return new Promise(function (ok) { im.onload = im.onerror = ok; });
+  }
+
+  var trocaAtual = 0;
   function mostrarFoto() {
     var a = ALUNAS[alunaAtual].angulos[anguloAtual];
-    imgAntes.src = a.antes;
-    imgAntes.alt = 'Antes: aluna ' + a.alt;
-    imgDepois.src = a.depois;
-    imgDepois.alt = 'Depois: aluna ' + a.alt;
-    slider.value = 50;
-    moverSlider();
+    var minha = ++trocaAtual;
+    comparador.classList.add('trocando');
+    var espera = new Promise(function (ok) { setTimeout(ok, 220); });
+    Promise.all([carregar(a.antes), carregar(a.depois), espera]).then(function () {
+      if (minha !== trocaAtual) return; /* outro clique chegou antes */
+      imgAntes.src = a.antes;
+      imgAntes.alt = 'Antes: aluna ' + a.alt;
+      imgDepois.src = a.depois;
+      imgDepois.alt = 'Depois: aluna ' + a.alt;
+      slider.value = 50;
+      moverSlider();
+      comparador.classList.remove('trocando');
+    });
   }
 
   botoesAluna.forEach(function (b, i) {
@@ -337,8 +421,7 @@
     itensFaq.forEach(function (it, i) {
       var aberto = i === idx;
       it.btn.setAttribute('aria-expanded', aberto ? 'true' : 'false');
-      it.sinal.textContent = aberto ? '−' : '+';
-      it.resp.hidden = !aberto;
+      it.item.classList.toggle('aberto', aberto);
     });
   }
 
@@ -352,17 +435,20 @@
     var sinal = el('span', 'faq-sinal');
     sinal.setAttribute('aria-hidden', 'true');
     btn.appendChild(sinal);
-    var resp = el('p', 'faq-a', f.a);
+    var resp = el('div', 'faq-a');
     resp.id = 'faq-a-' + i;
     resp.setAttribute('role', 'region');
     resp.setAttribute('aria-labelledby', btn.id);
+    var respIn = el('div', 'faq-a-in');
+    respIn.appendChild(el('p', null, f.a));
+    resp.appendChild(respIn);
     btn.addEventListener('click', function () {
       abrirFaq(btn.getAttribute('aria-expanded') === 'true' ? -1 : i);
     });
     item.appendChild(btn);
     item.appendChild(resp);
     faqEl.appendChild(item);
-    itensFaq.push({ btn: btn, sinal: sinal, resp: resp });
+    itensFaq.push({ btn: btn, item: item });
   });
   abrirFaq(0);
 
