@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/img/guilherme-hero.jpg">
+<link rel="preload" as="image" href="assets/img/guilherme-hero.webp">
 <link rel="stylesheet" href="assets/css/style.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -75,7 +75,7 @@
         <div class="entra hero-foto" style="--atraso:200ms">
           <div class="pulsa" aria-hidden="true"></div>
           <div class="foto-moldura">
-            <img src="assets/img/guilherme-hero.jpg" alt="Guilherme Cordova, professor de Educação Física, de braços cruzados na academia" width="1041" height="1511" fetchpriority="high">
+            <img src="assets/img/guilherme-hero.webp" alt="Guilherme Cordova, professor de Educação Física, de braços cruzados na academia" width="1041" height="1511" fetchpriority="high">
             <div class="foto-fade" aria-hidden="true"></div>
           </div>
           <div class="selo">
@@ -155,17 +155,19 @@
         <p class="muted">Arraste a barra e compare. Alunos reais, fotos tiradas por eles mesmos.</p>
       </div>
       <div class="revela comparador" id="comparador" style="--atraso:120ms;--pos:50%">
-        <img id="img-antes" src="assets/img/frente-antes.jpg" alt="Antes: aluna de frente" width="461" height="928" loading="lazy">
-        <div class="comparador-depois"><img id="img-depois" src="assets/img/frente-depois.jpg" alt="Depois: aluna de frente" width="433" height="928" loading="lazy"></div>
+        <img id="img-antes" src="assets/img/frente-antes.webp" alt="Antes: aluna de frente" width="461" height="928" loading="lazy">
+        <div class="comparador-depois"><img id="img-depois" src="assets/img/frente-depois.webp" alt="Depois: aluna de frente" width="433" height="928" loading="lazy"></div>
         <span class="rotulo rotulo-antes">Antes</span>
         <span class="rotulo rotulo-depois">Depois</span>
         <div class="comparador-linha" aria-hidden="true"></div>
         <div class="comparador-alca" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#04101F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></div>
         <input type="range" min="0" max="100" value="50" class="slider" id="slider" aria-label="Comparar antes e depois">
       </div>
-      <div role="group" aria-label="Aluna" class="angulos" id="alunas">
+      <div role="group" aria-label="Aluno" class="angulos" id="alunas">
         <button type="button" class="pill" aria-pressed="true" data-i="0">Aluna 1</button>
         <button type="button" class="pill" aria-pressed="false" data-i="1">Aluna 2</button>
+        <button type="button" class="pill" aria-pressed="false" data-i="2">Aluno 3</button>
+        <button type="button" class="pill" aria-pressed="false" data-i="3">Aluno 4</button>
       </div>
       <span class="chip" id="aluna-chip">Emagrecimento</span>
       <div role="group" aria-label="Ângulo da foto" class="angulos" id="angulos">
@@ -213,7 +215,7 @@
       <div class="revela sobre-foto-wrap">
         <div class="sobre-foto">
           <div class="bloco-azul" aria-hidden="true"></div>
-          <img src="assets/img/guilherme-sobre.jpg" alt="Guilherme Cordova auxiliando um aluno no supino com halteres" width="1028" height="1530" loading="lazy">
+          <img src="assets/img/guilherme-sobre.webp" alt="Guilherme Cordova auxiliando um aluno no supino com halteres" width="1028" height="1530" loading="lazy">
         </div>
       </div>
       <div class="revela sobre-txt" style="--atraso:120ms">
@@ -227,6 +229,34 @@
         <a href="#" class="cta" data-wa="Olá, Guilherme! Vim pelo site e quero saber mais sobre o acompanhamento.">Falar com o Guilherme</a>
       </div>
     </div>
+  </section>
+
+  <!-- 07b Certificações -->
+  <section id="certificacoes" class="glow" style="--gx:50%;--gy:50%">
+    <div class="sec sec-col sec-certs">
+      <div class="revela titulo-bloco">
+        <h2>Certificações e <span class="azul">Qualificações</span></h2>
+        <p class="muted">Formação e atualização constante para cuidar bem do seu treino.</p>
+      </div>
+      <div class="revela certs" id="certs" role="region" aria-roledescription="carrossel" aria-label="Certificações do Guilherme" style="--atraso:120ms">
+        <div class="certs-palco" id="certs-palco"></div>
+        <div class="certs-legenda" id="certs-legenda">
+          <h3 id="cert-titulo"></h3>
+          <p class="muted" id="cert-info"></p>
+        </div>
+        <div class="certs-controles">
+          <button type="button" class="certs-seta" id="cert-ant" aria-label="Certificação anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <div class="certs-pontos" id="cert-pontos"></div>
+          <button type="button" class="certs-seta" id="cert-prox" aria-label="Próxima certificação"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          <button type="button" class="certs-seta certs-pausa" id="cert-pausa" aria-label="Pausar troca automática"><svg class="ico-pausa" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="ico-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
+        </div>
+      </div>
+      <p class="nota">Toque no certificado em destaque para ver em tamanho grande.</p>
+    </div>
+    <dialog class="cert-zoom" id="cert-zoom" aria-label="Certificado ampliado">
+      <img id="cert-zoom-img" src="" alt="">
+      <button type="button" class="cert-zoom-fechar" id="cert-zoom-fechar" aria-label="Fechar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </dialog>
   </section>
 
   <!-- 08 Parceiros -->
@@ -280,6 +310,7 @@
       <a href="#resultados">Resultados</a>
       <a href="#oferta">Planos</a>
       <a href="#sobre">Sobre</a>
+      <a href="#certificacoes">Certificações</a>
       <a href="#parceiros">Parceiros</a>
       <a href="#duvidas">Dúvidas</a>
     </nav>

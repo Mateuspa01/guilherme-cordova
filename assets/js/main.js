@@ -56,23 +56,44 @@
     }
   ];
 
-  /* Antes e depois: cada aluna tem as fotos de frente, perfil e costas,
-     nessa ordem (a mesma dos botões de ângulo). */
+  /* Antes e depois: cada aluno(a) tem as fotos de frente, perfil e costas,
+     nessa ordem (a mesma dos botões de ângulo). Use null para um ângulo
+     sem foto: o botão dele some para esse aluno. */
   var ALUNAS = [
     {
+      pessoa: 'aluna',
       objetivo: 'Emagrecimento',
       angulos: [
-        { alt: 'de frente', antes: 'assets/img/frente-antes.jpg', depois: 'assets/img/frente-depois.jpg' },
-        { alt: 'de perfil', antes: 'assets/img/perfil-antes.jpg', depois: 'assets/img/perfil-depois.jpg' },
-        { alt: 'de costas', antes: 'assets/img/costas-antes.jpg', depois: 'assets/img/costas-depois.jpg' }
+        { alt: 'de frente', antes: 'assets/img/frente-antes.webp', depois: 'assets/img/frente-depois.webp' },
+        { alt: 'de perfil', antes: 'assets/img/perfil-antes.webp', depois: 'assets/img/perfil-depois.webp' },
+        { alt: 'de costas', antes: 'assets/img/costas-antes.webp', depois: 'assets/img/costas-depois.webp' }
       ]
     },
     {
+      pessoa: 'aluna',
       objetivo: 'Emagrecimento',
       angulos: [
-        { alt: 'de frente', antes: 'assets/img/aluna2-frente-antes.jpg', depois: 'assets/img/aluna2-frente-depois.jpg' },
-        { alt: 'de perfil', antes: 'assets/img/aluna2-perfil-antes.jpg', depois: 'assets/img/aluna2-perfil-depois.jpg' },
-        { alt: 'de costas', antes: 'assets/img/aluna2-costas-antes.jpg', depois: 'assets/img/aluna2-costas-depois.jpg' }
+        { alt: 'de frente', antes: 'assets/img/aluna2-frente-antes.webp', depois: 'assets/img/aluna2-frente-depois.webp' },
+        { alt: 'de perfil', antes: 'assets/img/aluna2-perfil-antes.webp', depois: 'assets/img/aluna2-perfil-depois.webp' },
+        { alt: 'de costas', antes: 'assets/img/aluna2-costas-antes.webp', depois: 'assets/img/aluna2-costas-depois.webp' }
+      ]
+    },
+    {
+      pessoa: 'aluno',
+      objetivo: 'Hipertrofia',
+      angulos: [
+        { alt: 'de frente', antes: 'assets/img/aluno3-frente-antes.webp', depois: 'assets/img/aluno3-frente-depois.webp' },
+        { alt: 'de perfil', antes: 'assets/img/aluno3-perfil-antes.webp', depois: 'assets/img/aluno3-perfil-depois.webp' },
+        { alt: 'de costas', antes: 'assets/img/aluno3-costas-antes.webp', depois: 'assets/img/aluno3-costas-depois.webp' }
+      ]
+    },
+    {
+      pessoa: 'aluno',
+      objetivo: 'Hipertrofia',
+      angulos: [
+        { alt: 'de frente', antes: 'assets/img/aluno4-frente-antes.webp', depois: 'assets/img/aluno4-frente-depois.webp' },
+        null,
+        { alt: 'de costas', antes: 'assets/img/aluno4-costas-antes.webp', depois: 'assets/img/aluno4-costas-depois.webp' }
       ]
     }
   ];
@@ -82,7 +103,7 @@
   var PARCEIROS = [
     {
       nome: 'Atacadão do Shape',
-      logo: 'assets/img/parceiro-atacadao-do-shape.jpg',
+      logo: 'assets/img/parceiro-atacadao-do-shape.webp',
       beneficio: '10% de desconto',
       cupom: 'TEAMCORDOVA10',
       link: 'https://www.instagram.com/atacadaodoshape',
@@ -90,7 +111,7 @@
     },
     {
       nome: 'Academia Lotus',
-      logo: 'assets/img/parceiro-academia-lotus.jpg',
+      logo: 'assets/img/parceiro-academia-lotus.webp',
       logoFundo: '#000', /* logo com fundo escuro: o quadro acompanha */
       beneficio: 'Desconto exclusivo para alunos',
       oferta: { valor: '18% OFF', texto: 'em qualquer plano' },
@@ -99,13 +120,27 @@
     },
     {
       nome: 'Arena Academia',
-      logo: 'assets/img/parceiro-arena-academia.jpg',
+      logo: 'assets/img/parceiro-arena-academia.webp',
       logoFundo: '#000', /* logo com fundo escuro: o quadro acompanha */
       beneficio: 'Desconto exclusivo para alunos',
       oferta: { valor: '15% OFF', texto: 'em qualquer plano' },
       link: 'https://www.instagram.com/arena_academia_ct01/',
       linkTexto: 'Ver no Instagram'
     }
+  ];
+
+  /* Certificações, na ordem em que aparecem no carrossel.
+     Para incluir uma, copie uma linha; a imagem vai em assets/img/. */
+  var CERTIFICACOES = [
+    { titulo: 'Licenciatura em Educação Física', instituicao: 'Universidade do Estado de Mato Grosso (UNEMAT)', detalhe: '2025', img: 'assets/img/cert-unemat-licenciatura.webp' },
+    { titulo: 'Dor no Nervo Ciático', instituicao: 'Citius', detalhe: '2026 · 10 horas', img: 'assets/img/cert-citius-nervo-ciatico.webp' },
+    { titulo: 'Curso de Ginástica Funcional', instituicao: 'Dias Fitness', detalhe: '2026 · 40 horas', img: 'assets/img/cert-ginastica-funcional.webp' },
+    { titulo: 'Treinamento para Gestantes', instituicao: 'Citius', detalhe: '2026 · 10 horas', img: 'assets/img/cert-citius-gestantes.webp' },
+    { titulo: '8º Congresso Brasileiro de Educação Física', instituicao: 'Citius', detalhe: '2026 · 10 horas', img: 'assets/img/cert-congresso-citius.webp' },
+    { titulo: 'Workshop Exercício na Gravidez e Pós-parto', instituicao: 'Heringer Fitness', detalhe: '2025 · 4 horas', img: 'assets/img/cert-gravidez-pos-parto.webp' },
+    { titulo: 'Congresso Lume Fitness', instituicao: 'Lume Cursos', detalhe: '2024 · 20 horas', img: 'assets/img/cert-congresso-lume.webp' },
+    { titulo: "Sardinha's Workshop Day", instituicao: "Sardinha's Gym", detalhe: '2023 · 14 horas', img: 'assets/img/cert-sardinhas-workshop.webp' },
+    { titulo: 'Metodologia de Treinamento Otimizando Resultados', instituicao: 'Capacitação Profissional MTOR', detalhe: '2023 · 16 horas', img: 'assets/img/cert-mtor.webp' }
   ];
 
   var FAQS = [
@@ -378,16 +413,17 @@
 
   var trocaAtual = 0;
   function mostrarFoto() {
-    var a = ALUNAS[alunaAtual].angulos[anguloAtual];
+    var p = ALUNAS[alunaAtual];
+    var a = p.angulos[anguloAtual];
     var minha = ++trocaAtual;
     comparador.classList.add('trocando');
     var espera = new Promise(function (ok) { setTimeout(ok, 220); });
     Promise.all([carregar(a.antes), carregar(a.depois), espera]).then(function () {
       if (minha !== trocaAtual) return; /* outro clique chegou antes */
       imgAntes.src = a.antes;
-      imgAntes.alt = 'Antes: aluna ' + a.alt;
+      imgAntes.alt = 'Antes: ' + p.pessoa + ' ' + a.alt;
       imgDepois.src = a.depois;
-      imgDepois.alt = 'Depois: aluna ' + a.alt;
+      imgDepois.alt = 'Depois: ' + p.pessoa + ' ' + a.alt;
       slider.value = 50;
       moverSlider();
       comparador.classList.remove('trocando');
@@ -400,6 +436,7 @@
       anguloAtual = 0;
       marcar(botoesAluna, i);
       marcar(botoesAngulo, 0);
+      botoesAngulo.forEach(function (x, j) { x.hidden = !ALUNAS[i].angulos[j]; });
       chipAluna.textContent = ALUNAS[i].objetivo;
       mostrarFoto();
     });
@@ -412,6 +449,155 @@
       mostrarFoto();
     });
   });
+
+  /* ---------- Certificações: carrossel com zoom ---------- */
+  (function () {
+    var raiz = document.getElementById('certs');
+    if (!raiz) return;
+    var palco = document.getElementById('certs-palco');
+    var legenda = document.getElementById('certs-legenda');
+    var titulo = document.getElementById('cert-titulo');
+    var info = document.getElementById('cert-info');
+    var pontosEl = document.getElementById('cert-pontos');
+    var btnPausa = document.getElementById('cert-pausa');
+    var zoom = document.getElementById('cert-zoom');
+    var zoomImg = document.getElementById('cert-zoom-img');
+    var parado = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var INTERVALO = 5500; /* tempo de cada certificado em destaque */
+    var n = CERTIFICACOES.length;
+    var atual = 0;
+    var cards = [];
+    var pontos = [];
+
+    CERTIFICACOES.forEach(function (c, i) {
+      var card = el('button', 'cert');
+      card.type = 'button';
+      card.setAttribute('aria-roledescription', 'slide');
+      var img = el('img');
+      img.src = c.img;
+      img.alt = 'Certificado: ' + c.titulo + ', ' + c.instituicao;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.draggable = false;
+      card.appendChild(img);
+      card.addEventListener('click', function () {
+        if (arrastou) return;
+        if (i === atual) abrirZoom(c);
+        else { ir(i); reiniciar(); }
+      });
+      palco.appendChild(card);
+      cards.push(card);
+
+      var p = el('button');
+      p.type = 'button';
+      p.setAttribute('aria-label', 'Ver certificação ' + (i + 1) + ' de ' + n);
+      p.addEventListener('click', function () { ir(i); reiniciar(); });
+      pontosEl.appendChild(p);
+      pontos.push(p);
+    });
+
+    /* distância circular até o ativo: -3..3, para dar a volta sem "pulo" */
+    function distancia(i) {
+      var d = (i - atual + n) % n;
+      return d > n / 2 ? d - n : d;
+    }
+
+    var primeira = true;
+    function ir(i) {
+      atual = (i + n) % n;
+      cards.forEach(function (card, j) {
+        var d = distancia(j);
+        card.style.setProperty('--off', d);
+        card.classList.toggle('ativo', d === 0);
+        card.classList.toggle('perto', Math.abs(d) === 1);
+        var oculto = Math.abs(d) > 1;
+        card.tabIndex = d === 0 ? 0 : -1;
+        card.setAttribute('aria-hidden', oculto ? 'true' : 'false');
+        card.setAttribute('aria-label', (j + 1) + ' de ' + n + ': ' + CERTIFICACOES[j].titulo + (d === 0 ? '. Abrir ampliado' : ''));
+      });
+      pontos.forEach(function (p, j) { p.setAttribute('aria-current', j === atual ? 'true' : 'false'); });
+      var c = CERTIFICACOES[atual];
+      if (primeira || parado) {
+        titulo.textContent = c.titulo;
+        info.textContent = c.instituicao + ' · ' + c.detalhe;
+        primeira = false;
+        return;
+      }
+      legenda.classList.add('trocando');
+      setTimeout(function () {
+        titulo.textContent = c.titulo;
+        info.textContent = c.instituicao + ' · ' + c.detalhe;
+        legenda.classList.remove('trocando');
+      }, 350);
+    }
+
+    /* troca automática: pausa com o mouse em cima, com foco dentro,
+       fora da tela, com a aba oculta ou pelo botão de pausa */
+    var timer = null;
+    var pausadoUsuario = parado;
+    var visivel = false;
+    var mouseDentro = false;
+    var focoDentro = false;
+
+    function rodando() { return !pausadoUsuario && visivel && !mouseDentro && !focoDentro && !document.hidden && !zoom.open; }
+    function reiniciar() {
+      clearInterval(timer);
+      timer = null;
+      if (rodando()) timer = setInterval(function () { ir(atual + 1); }, INTERVALO);
+    }
+
+    function marcarPausa() {
+      btnPausa.classList.toggle('pausado', pausadoUsuario);
+      btnPausa.setAttribute('aria-label', pausadoUsuario ? 'Retomar troca automática' : 'Pausar troca automática');
+    }
+    btnPausa.addEventListener('click', function () { pausadoUsuario = !pausadoUsuario; marcarPausa(); reiniciar(); });
+
+    document.getElementById('cert-ant').addEventListener('click', function () { ir(atual - 1); reiniciar(); });
+    document.getElementById('cert-prox').addEventListener('click', function () { ir(atual + 1); reiniciar(); });
+
+    palco.addEventListener('mouseenter', function () { mouseDentro = true; reiniciar(); });
+    palco.addEventListener('mouseleave', function () { mouseDentro = false; reiniciar(); });
+    raiz.addEventListener('focusin', function () { focoDentro = true; reiniciar(); });
+    raiz.addEventListener('focusout', function (e) { if (!raiz.contains(e.relatedTarget)) { focoDentro = false; reiniciar(); } });
+    document.addEventListener('visibilitychange', reiniciar);
+
+    raiz.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { ir(atual - 1); reiniciar(); }
+      else if (e.key === 'ArrowRight') { ir(atual + 1); reiniciar(); }
+    });
+
+    /* arrastar no celular */
+    var x0 = null, arrastou = false;
+    palco.addEventListener('pointerdown', function (e) { x0 = e.clientX; arrastou = false; });
+    palco.addEventListener('pointermove', function (e) { if (x0 !== null && Math.abs(e.clientX - x0) > 10) arrastou = true; });
+    palco.addEventListener('pointerup', function (e) {
+      if (x0 === null) return;
+      var dx = e.clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) > 40) { ir(atual + (dx < 0 ? 1 : -1)); reiniciar(); }
+      setTimeout(function () { arrastou = false; }, 0);
+    });
+    palco.addEventListener('pointercancel', function () { x0 = null; arrastou = false; });
+
+    /* certificado ampliado */
+    function abrirZoom(c) {
+      zoomImg.src = c.img;
+      zoomImg.alt = 'Certificado: ' + c.titulo + ', ' + c.instituicao;
+      if (zoom.showModal) zoom.showModal(); else window.open(c.img, '_blank');
+      reiniciar();
+    }
+    document.getElementById('cert-zoom-fechar').addEventListener('click', function () { zoom.close(); });
+    zoom.addEventListener('click', function (e) { if (e.target === zoom) zoom.close(); });
+    zoom.addEventListener('close', reiniciar);
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { visivel = es[0].isIntersecting; reiniciar(); }, { threshold: 0.35 }).observe(raiz);
+    } else { visivel = true; }
+
+    marcarPausa();
+    ir(0);
+    reiniciar();
+  })();
 
   /* ---------- FAQ (uma aberta por vez) ---------- */
   var faqEl = document.getElementById('faq');
