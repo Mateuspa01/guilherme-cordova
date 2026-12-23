@@ -27,6 +27,7 @@ strong{color:var(--texto)}
 .azul{color:var(--azul)}
 .muted{color:var(--texto-3)}
 .centro{text-align:center}
+.nowrap{white-space:nowrap}
 :focus-visible{outline:2px solid var(--azul-claro);outline-offset:3px}
 
 /* ---------- Scroll suave (Lenis) ---------- */
@@ -164,7 +165,7 @@ h2{font-size:clamp(30px,3.4vw,42px);line-height:1.12;font-weight:700;letter-spac
 .pill{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--linha);background:transparent;color:var(--texto-2);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .pill:hover{border-color:var(--texto-3)}
 .pill[aria-pressed="true"]{background:var(--texto);border-color:var(--texto);color:var(--tinta)}
-.nota{font-size:12px;color:var(--texto-4)}
+.nota{font-size:12px;color:var(--texto-4);text-align:center}
 
 /* 06 Oferta */
 .sec-oferta{max-width:1140px;gap:36px}
@@ -374,4 +375,17 @@ h2{font-size:clamp(30px,3.4vw,42px);line-height:1.12;font-weight:700;letter-spac
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none !important;transition:none !important}
   .js .revela{opacity:1;transform:none}
+}
+
+/* ---------- Ajustes para celulares estreitos ---------- */
+@media (max-width:599px){
+  .certs-controles{flex-wrap:wrap;justify-content:center;row-gap:2px}
+  .certs-pontos{order:-1;flex-basis:100%;justify-content:center}
+}
+@media (max-width:419px){
+  #alunas{gap:6px}
+  #alunas .pill{padding:0 12px;font-size:12px}
+  .parceiro{padding:20px 16px 22px}
+  .parceiro-cupom{gap:8px;padding:0 12px}
+  .parceiro-cupom strong{font-size:15px;letter-spacing:.02em}
 }
